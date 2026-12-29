@@ -1,18 +1,18 @@
 import type { SiteConfig } from '@/interface';
 
 export const site: SiteConfig = {
-  name: 'Kairo',
-  legalName: 'Kairo Labs, Inc.',
-  url: 'https://kairo-astro.vercel.app',
-  title: 'Kairo - Know the moment before it passes',
+  name: 'Los 4 Elementos',
+  legalName: 'Los 4 Elementos Arquitectura',
+  url: 'https://los4elementos.com',
+  title: 'Los 4 Elementos - Arquitectura, topografía y diseño',
   description:
-    'Kairo reads your metrics, tickets and calls, then tells your team what changed, why it matters and who should act.',
-  email: 'hello@kairo.app',
-  careersEmail: 'careers@kairo.app',
-  accent: '#ff5b1f',
+    'Arquitectura, servicios de topografía, planimetría 2D y 3D, remodelación residencial y comercial.',
+  email: 'hola@los4elementos.com',
+  careersEmail: 'talento@los4elementos.com',
+  accent: '#c7a96a',
   cta: {
-    primary: { label: 'Start free', href: '/pricing#sales' },
-    secondary: { label: 'Book a demo', href: '/pricing?intent=demo#sales' },
+    primary: { label: 'Iniciar proyecto', href: '/pricing#sales' },
+    secondary: { label: 'Ver servicios', href: '/#capabilities' },
   },
   socials: [
     { label: 'X', href: 'https://x.com', icon: 'x' },

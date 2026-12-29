@@ -3,34 +3,34 @@ import type { FooterGroup } from '@/interface';
 
 export const footerGroups: FooterGroup[] = [
   {
-    title: 'Product',
+    title: 'Servicios',
     links: [
-      { label: 'How it works', href: '/#how' },
-      { label: 'Capabilities', href: '/#capabilities' },
-      { label: 'Pricing', href: '/pricing' },
-      { label: site.cta.secondary.label, href: site.cta.secondary.href },
+      { label: 'Arquitectura', href: '/#capabilities' },
+      { label: 'Topografía', href: '/#capabilities' },
+      { label: 'Planimetría 2D / 3D', href: '/#capabilities' },
+      { label: 'Remodelaciones', href: '/#how' },
     ],
   },
   {
-    title: 'Company',
+    title: 'Estudio',
     links: [
-      { label: 'About', href: '/about' },
-      { label: 'Customers', href: '/customers' },
-      { label: 'Journal', href: '/journal' },
-      { label: 'Careers', href: '/about#roles' },
+      { label: 'Nosotros', href: '/about' },
+      { label: 'Proyectos', href: '/customers' },
+      { label: 'Notas', href: '/journal' },
+      { label: 'Contacto', href: '/pricing#sales' },
     ],
   },
 ];
 
 export const footerCopy = {
   newsletter: {
-    title: 'One short email a week on acting before it is too late.',
-    label: 'Work email',
-    placeholder: 'you@company.com',
-    note: 'No spam. Unsubscribe in one click.',
-    loading: 'Subscribing...',
-    success: 'You are in. The first issue lands on Friday.',
-    error: 'That email looks incomplete. Try name@company.com.',
+    title: 'Recibe novedades, proyectos y ideas para construir mejor.',
+    label: 'Correo electrónico',
+    placeholder: 'tu@correo.com',
+    note: 'Noticias ocasionales. Sin contenido invasivo.',
+    loading: 'Enviando...',
+    success: 'Gracias. Pronto recibirás nuestras novedades.',
+    error: 'Revisa el correo e inténtalo nuevamente.',
   },
   followTitle: 'Follow',
   backToTop: 'Back to top',

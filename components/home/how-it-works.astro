@@ -6,15 +6,17 @@ import Media from '@/components/shared/ui/media.astro';
 import SignalLine from '@/components/shared/ui/signal-line.astro';
 import { howItWorks } from '@/data/home';
 import { steps } from '@/data/steps';
+import ElementFx from '@/components/shared/element-fx.astro';
 ---
 
-<section id="how" class="relative" aria-labelledby="how-title">
-  <div class="shell pt-12 pb-6">
+<section id="how" class="relative isolate overflow-hidden" data-element="air" aria-labelledby="how-title">
+  <ElementFx element="air" dense />
+  <div class="shell relative z-10 pt-12 pb-6">
     <h2 id="how-title" class="max-w-[14ch] font-display text-title font-bold text-bone" data-split>
       {howItWorks.title}
     </h2>
   </div>
-  <div class="shell" data-stack>
+  <div class="shell relative z-10" data-stack>
     {steps.map((step, i) => (
       <div
         class="relative py-3 md:flex md:h-[100dvh] md:items-start md:py-0"

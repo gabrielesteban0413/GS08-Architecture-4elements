@@ -1,18 +1,18 @@
 import type { NavLink } from '@/interface';
 
 export const navLinks: NavLink[] = [
-  { label: 'Customers', href: '/customers' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Journal', href: '/journal' },
-  { label: 'About', href: '/about' },
+  { label: 'Servicios', href: '/#capabilities' },
+  { label: 'Proyectos', href: '/customers' },
+  { label: 'Nosotros', href: '/about' },
+  { label: 'Contacto', href: '/pricing#sales' },
 ];
 
 export const menuLinks: NavLink[] = [{ label: 'Home', href: '/' }, ...navLinks];
 
 export const routeLabels: Record<string, string> = {
-  '/': 'Home',
-  '/customers': 'Customers',
-  '/pricing': 'Pricing',
-  '/journal': 'Journal',
-  '/about': 'About',
+  '/': 'Inicio',
+  '/customers': 'Proyectos',
+  '/pricing': 'Contacto',
+  '/journal': 'Notas',
+  '/about': 'Nosotros',
 };

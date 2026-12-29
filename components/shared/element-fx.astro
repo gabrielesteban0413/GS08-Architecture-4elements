@@ -1,0 +1,15 @@
+---
+interface Props {
+  element: 'earth' | 'water' | 'air' | 'fire';
+  dense?: boolean;
+}
+
+const { element, dense = false } = Astro.props;
+---
+
+<div
+  class="element-fx"
+  data-element-fx={element}
+  data-density={dense ? 'high' : 'normal'}
+  aria-hidden="true"
+></div>

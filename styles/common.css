@@ -194,16 +194,6 @@ body::after {
   display: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
-
 [data-menu-open] [data-menu-line]:first-child {
   translate: 0 5.5px;
   rotate: 45deg;
@@ -228,6 +218,308 @@ body::after {
   to {
     scale: 2.4;
     opacity: 0;
+  }
+}
+
+.element-fx {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 700ms var(--ease-out-expo);
+}
+
+.element-fx.is-active {
+  opacity: 1;
+}
+
+.element-fx::before,
+.element-fx::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-fx);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.1);
+}
+
+.element-fx::after {
+  width: 4.5rem;
+  border-color: var(--color-champagne);
+}
+
+.fx-entry-slash {
+  position: absolute;
+  top: 48%;
+  left: -12%;
+  width: 124%;
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--color-fx), #fff8df 48%, var(--color-fx) 54%, transparent);
+  box-shadow: 0 0 22px var(--color-fx), 0 0 64px var(--color-fx);
+  transform: translateX(-82%) rotate(-12deg);
+}
+
+.element-fx.is-entering .fx-entry-slash {
+  animation: fx-entry-slash 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.element-fx.is-entering::before {
+  animation: fx-shockwave 2.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.element-fx.is-entering::after {
+  animation: fx-shockwave 2.5s cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.element-fx[data-element-fx='earth'] {
+  --color-fx: #c7a96a;
+  background: radial-gradient(ellipse at 80% 56%, rgb(154 112 73 / 0.2), transparent 47%);
+}
+
+.element-fx[data-element-fx='water'] {
+  --color-fx: #e3d4aa;
+  background: radial-gradient(ellipse at 50% 100%, rgb(16 93 86 / 0.6), transparent 67%);
+}
+
+[data-element='water'] > .element-fx {
+  z-index: 25;
+}
+
+.element-fx[data-element-fx='air'] {
+  --color-fx: #e3d4aa;
+  background: radial-gradient(ellipse at 82% 45%, rgb(227 212 170 / 0.12), transparent 48%);
+}
+
+.element-fx[data-element-fx='fire'] {
+  --color-fx: #b8734e;
+  background: radial-gradient(ellipse at 76% 88%, rgb(184 115 78 / 0.28), transparent 52%);
+}
+
+.fx-particle,
+.fx-wave {
+  position: absolute;
+  left: var(--fx-left);
+  top: var(--fx-top);
+  display: block;
+  width: var(--fx-size);
+  aspect-ratio: 1;
+  opacity: 0;
+  animation-play-state: paused;
+  will-change: transform, opacity;
+}
+
+.is-active .fx-particle,
+.is-active .fx-wave {
+  animation-play-state: running;
+}
+
+.fx-particle-earth {
+  border: 1px solid rgb(227 212 170 / 0.75);
+  background: linear-gradient(135deg, rgb(227 212 170 / 0.65), rgb(154 112 73 / 0.08));
+  box-shadow: 0 0 16px rgb(199 169 106 / 0.5);
+  clip-path: polygon(50% 0, 100% 35%, 76% 100%, 14% 82%, 0 28%);
+  animation: earth-shard var(--fx-duration) ease-in-out var(--fx-delay) infinite;
+}
+
+.fx-particle-earth.fx-variant-1 {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.fx-particle-earth.fx-variant-2 {
+  border-radius: 50%;
+  clip-path: none;
+  background: var(--color-gold);
+}
+
+.fx-particle-water {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff8df 0 5%, #e3d4aa 20%, rgb(16 93 86 / 0.18) 72%);
+  box-shadow: 0 0 16px rgb(227 212 170 / 0.85), 0 0 32px rgb(16 93 86 / 0.8);
+  animation: water-orb var(--fx-duration) ease-in-out var(--fx-delay) infinite;
+}
+
+.fx-particle-water.fx-variant-1,
+.fx-particle-water.fx-variant-3 {
+  border: 1px solid rgb(227 212 170 / 0.72);
+  border-radius: 70% 8% 70% 50%;
+  background: linear-gradient(145deg, #fff8df, rgb(16 93 86 / 0.2) 70%);
+  box-shadow: 0 0 14px rgb(227 212 170 / 0.65);
+}
+
+.fx-particle-air {
+  width: clamp(4rem, 12vw, 13rem);
+  height: 2px;
+  aspect-ratio: auto;
+  border-radius: 100%;
+  background: linear-gradient(90deg, transparent, rgb(227 212 170 / 0.05) 18%, rgb(241 234 216 / 0.9) 50%, rgb(227 212 170 / 0.05) 82%, transparent);
+  box-shadow: 0 0 12px rgb(227 212 170 / 0.6);
+  animation: air-slash var(--fx-duration) cubic-bezier(0.2, 0.7, 0.3, 1) var(--fx-delay) infinite;
+}
+
+.fx-particle-air.fx-variant-1,
+.fx-particle-air.fx-variant-3 {
+  height: 1px;
+  opacity: 0.5;
+}
+
+.fx-particle-fire {
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8df 0 10%, #e3d4aa 25%, #b8734e 58%, transparent 75%);
+  box-shadow: 0 0 14px #c7a96a, 0 0 30px rgb(184 115 78 / 0.8);
+  animation: fire-ember var(--fx-duration) ease-out var(--fx-delay) infinite;
+}
+
+.fx-particle-fire.fx-variant-1 {
+  width: 2px;
+  border-radius: 0;
+  box-shadow: 0 0 10px #e3d4aa;
+}
+
+.fx-particle-fire.fx-variant-2 {
+  width: calc(var(--fx-size) * 2.5);
+  height: 1px;
+  aspect-ratio: auto;
+  border-radius: 100%;
+  background: linear-gradient(90deg, transparent, #e3d4aa, #b8734e, transparent);
+  transform: rotate(-35deg);
+}
+
+.fx-wave-earth {
+  border: 1px solid rgb(199 169 106 / 0.72);
+  border-radius: 50%;
+  box-shadow: 0 0 24px rgb(199 169 106 / 0.28), inset 0 0 12px rgb(199 169 106 / 0.16);
+  animation: earth-pulse var(--fx-duration) ease-out var(--fx-delay) infinite;
+}
+
+.fx-wave-water {
+  height: calc(var(--fx-size) * 0.3);
+  border: 1px solid rgb(227 212 170 / 0.6);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgb(227 212 170 / 0.32);
+  animation: water-ripple var(--fx-duration) ease-out var(--fx-delay) infinite;
+}
+
+.is-entering .fx-particle,
+.is-entering .fx-wave {
+  animation-play-state: running;
+}
+
+@keyframes fx-shockwave {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.1);
+  }
+  18% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(22);
+  }
+}
+
+@keyframes fx-entry-slash {
+  0% {
+    opacity: 0;
+    transform: translateX(-82%) rotate(-12deg) scaleX(0.2);
+  }
+  18% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(82%) rotate(-12deg) scaleX(1);
+  }
+}
+
+@keyframes earth-shard {
+  0%, 100% {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0) rotate(0) scale(0.4);
+  }
+  18%, 72% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(var(--fx-drift), -3rem, 0) rotate(var(--fx-rotation)) scale(1);
+  }
+}
+
+@keyframes earth-pulse {
+  0% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(0.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.6);
+  }
+}
+
+@keyframes water-orb {
+  0%, 100% {
+    opacity: 0;
+    transform: translate3d(0, 1rem, 0) scale(0.65) rotate(0);
+  }
+  20%, 76% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(var(--fx-drift), -3.5rem, 0) scale(1.15) rotate(35deg);
+  }
+}
+
+@keyframes water-ripple {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.7);
+  }
+}
+
+@keyframes air-slash {
+  0%, 100% {
+    opacity: 0;
+    transform: translate3d(-24vw, 0, 0) rotate(-18deg) scaleX(0.35);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.55;
+    transform: translate3d(20vw, -1.5rem, 0) rotate(-18deg) scaleX(1.05);
+  }
+}
+
+@keyframes fire-ember {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 2rem, 0) scale(0.35) rotate(0);
+  }
+  12% {
+    opacity: 0.95;
+  }
+  58% {
+    transform: translate3d(var(--fx-drift), -28vh, 0) scale(1.1) rotate(90deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--fx-drift) * -0.5), -52vh, 0) scale(0.15) rotate(210deg);
   }
 }
 

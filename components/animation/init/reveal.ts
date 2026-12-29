@@ -15,7 +15,7 @@ export default function init() {
         {
           yPercent: amount * 50,
           ease: 'none',
-          scrollTrigger: { trigger: image.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
+          scrollTrigger: { trigger: image.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 },
         },
       );
     });

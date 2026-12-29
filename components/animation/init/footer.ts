@@ -34,7 +34,7 @@ export default function init() {
         trigger: page,
         start: 'bottom bottom',
         end: () => `bottom ${window.innerHeight - footer.offsetHeight}px`,
-        scrub: true,
+        scrub: 1,
         invalidateOnRefresh: true,
       },
     })

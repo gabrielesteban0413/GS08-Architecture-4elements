@@ -68,7 +68,7 @@ export default function init() {
             rotation: 0,
             yPercent: 0,
             ease: 'none',
-            scrollTrigger: { trigger: card, start: 'top bottom', end: 'top top', scrub: true },
+            scrollTrigger: { trigger: card, start: 'top bottom', end: 'top top', scrub: 1 },
           },
         );
       }
@@ -84,7 +84,7 @@ export default function init() {
       const remaining = cards.length - 1 - i;
       gsap
         .timeline({
-          scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', endTrigger: last, end: 'top top', scrub: true },
+          scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', endTrigger: last, end: 'top top', scrub: 1 },
         })
         .to(inner, { scale: 1 - remaining * 0.05, transformOrigin: '50% 0%', ease: 'none' }, 0)
         .to(shade, { opacity: 0.25 + remaining * 0.2, ease: 'none' }, 0);

@@ -31,7 +31,7 @@ const ogImage = new URL(image ?? '/images/og-image.jpg', Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0b0c0b" />
+    <meta name="theme-color" content="#092724" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
@@ -54,7 +54,6 @@ const ogImage = new URL(image ?? '/images/og-image.jpg', Astro.site);
     <script is:inline>
       (function () {
         var root = document.documentElement;
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         root.classList.add('js');
         try {
           if (sessionStorage.getItem('kairo:transition')) root.classList.add('is-arriving');

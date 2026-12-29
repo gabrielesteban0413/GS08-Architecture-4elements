@@ -4,6 +4,7 @@ import Media from '@/components/shared/ui/media.astro';
 import TextRoll from '@/components/shared/ui/text-roll.astro';
 import { closingCta } from '@/data/home';
 import { site } from '@/data/site';
+import ElementFx from '@/components/shared/element-fx.astro';
 
 interface Props {
   title?: string;
@@ -13,7 +14,8 @@ interface Props {
 const { title = closingCta.title, body = closingCta.body } = Astro.props;
 ---
 
-<section class="relative isolate overflow-hidden" data-cta aria-labelledby="cta-title">
+<section class="relative isolate overflow-hidden" data-element="fire" data-cta aria-labelledby="cta-title">
+  <ElementFx element="fire" dense />
   <Media
     src="/images/cta-spark.jpg"
     alt=""
@@ -25,7 +27,7 @@ const { title = closingCta.title, body = closingCta.body } = Astro.props;
   />
   <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/75 to-ink/10" aria-hidden="true"></div>
   <div class="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink to-transparent" aria-hidden="true"></div>
-  <div class="shell flex min-h-[100dvh] flex-col justify-center gap-12 py-32 md:flex-row md:items-center md:justify-between">
+  <div class="shell relative z-30 flex min-h-[100dvh] flex-col justify-center gap-12 py-32 md:flex-row md:items-center md:justify-between">
     <div>
       <h2 id="cta-title" class="max-w-[11ch] font-display text-display font-extrabold text-bone" data-split>
         {title}

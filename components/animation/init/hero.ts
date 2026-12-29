@@ -18,7 +18,7 @@ export default function init() {
       yPercent: 22,
       opacity: 0.15,
       ease: 'none',
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 1 },
     });
   }
 }

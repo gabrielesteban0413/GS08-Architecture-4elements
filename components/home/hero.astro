@@ -100,6 +100,20 @@ const [first] = moments;
       <p class="max-w-[36ch] text-lead text-mute" data-intro>
         {hero.intro}
       </p>
+      <ul class="flex max-w-md items-center gap-2" data-intro aria-label="Principios del estudio">
+        <li class="flex h-9 items-center gap-2 rounded-full border border-line px-3 text-xs text-bone">
+          <span class="size-2 rounded-full bg-[#092724] ring-1 ring-champagne/50"></span> Agua
+        </li>
+        <li class="flex h-9 items-center gap-2 rounded-full border border-line px-3 text-xs text-bone">
+          <span class="size-2 rounded-full bg-[#b8734e]"></span> Fuego
+        </li>
+        <li class="flex h-9 items-center gap-2 rounded-full border border-line px-3 text-xs text-bone">
+          <span class="size-2 rounded-full bg-[#9a7049]"></span> Tierra
+        </li>
+        <li class="hidden h-9 items-center gap-2 rounded-full border border-line px-3 text-xs text-bone xs:flex">
+          <span class="size-2 rounded-full border border-bone"></span> Aire
+        </li>
+      </ul>
       <div class="flex flex-wrap items-center gap-3" data-intro>
         <Button label={site.cta.primary.label} href={site.cta.primary.href} class="h-13 px-7" />
         <Button

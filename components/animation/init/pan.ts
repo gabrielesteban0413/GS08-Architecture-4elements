@@ -44,7 +44,7 @@ export default function init() {
               containerAnimation: pan,
               start: 'left right',
               end: 'right left',
-              scrub: true,
+              scrub: 1,
             },
           },
         );

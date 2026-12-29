@@ -1,30 +1,30 @@
 import { site } from '@/data/site';
 
 export const hero = {
-  lines: [{ text: 'Know the moment' }, { text: 'before it', accent: 'passes.' }],
-  intro: `${site.name} reads your metrics, tickets and calls, then tells the right person what changed and why.`,
+  lines: [{ text: 'Diseñamos espacios.' }, { text: 'Medimos', accent: 'el mundo.' }],
+  intro: `Arquitectura, topografía y planimetría para transformar ideas en espacios precisos, funcionales y posibles.`,
 };
 
 export const logosSection = {
-  label: 'Trusted by teams who would rather hear it first',
+  label: 'Cuatro disciplinas, una sola visión',
 };
 
 export const manifesto = {
-  eyebrow: `Why ${site.name}`,
+  eyebrow: `La esencia de ${site.name}`,
   parts: [
-    { text: 'Your company already knows what is about to go wrong.' },
+    { text: 'El agua transforma.' },
     { image: '/images/manifesto-face.jpg' },
-    { text: 'It is buried in a dashboard nobody opened, a ticket marked low,' },
+    { text: 'El fuego da forma.' },
     { image: '/images/manifesto-city.jpg' },
-    { text: `a call that ended early. ${site.name} listens to all of it` },
+    { text: 'La tierra sostiene.' },
     { image: '/images/manifesto-hand.jpg' },
-    { text: 'and tells you while there is still time to act.' },
+    { text: 'El aire deja respirar cada espacio.' },
   ] as ({ text: string } | { image: string })[],
   hint: 'Drag across the line, or tap it',
 };
 
 export const productStory = {
-  title: ['Signal,', 'not noise.'],
+  title: ['Terreno,', 'arquitectura.'],
   heroImage: '/images/journal-face.jpg',
   tiles: [
     'gallery-corridor',
@@ -68,53 +68,53 @@ export const productStory = {
 };
 
 export const capabilities = {
-  title: 'Everything it takes to act first.',
+  title: 'Soluciones que conectan la idea con el lugar.',
   detect: {
-    title: 'Spots the shift',
-    body: `Every metric gets its own normal range. ${site.name} flags what breaks it, with the likely cause.`,
-    label: 'Checkout errors 3x',
+    title: 'Topografía',
+    body: 'Levantamientos precisos y diagnóstico del terreno para tomar decisiones desde una base confiable.',
+    label: 'Medición 3D',
   },
   connect: {
-    title: 'Plugs into your stack',
-    body: 'Billing, CRM, support, product analytics and your warehouse. Read-only, connected in minutes.',
+    title: 'Arquitectura 2D y 3D',
+    body: 'Planos técnicos, visualizaciones y recorridos que hacen visible el proyecto antes de construirlo.',
     image: '/images/capability-lights.jpg',
   },
   rank: {
-    title: 'Ranks by impact',
-    body: 'Changes are sorted by what they cost, so the biggest one is always on top.',
+    title: 'Remodelaciones',
+    body: 'Intervenciones integrales para renovar hogares y negocios sin perder su esencia.',
     items: [
-      { title: 'Enterprise renewals slipping', value: '$48k at risk' },
-      { title: 'Checkout errors in Germany', value: '212 orders' },
-      { title: 'Onboarding drop-off on step 3', value: '-9% this week' },
+      { title: 'Residencial', value: 'Habitaciones' },
+      { title: 'Comercial', value: 'Locales' },
+      { title: 'Restauración', value: 'Espacios' },
     ],
   },
   brief: {
-    title: 'Writes the brief',
-    body: 'One short message with the cause, the size and an owner. Sent where that person works.',
-    text: 'Checkout errors in Germany tripled after Tuesday’s release. 212 orders failed. Likely cause: the new address check. Suggested owner: Payments.',
+    title: 'Planimetría',
+    body: 'Documentación clara, organizada y lista para ejecutar.',
+    text: 'La precisión técnica convierte una visión en un proyecto constructivo.',
   },
   privacy: {
-    title: 'Private by default',
-    body: 'SSO, audit logs and field-level redaction. Your data never trains shared models.',
+    title: 'Acompañamiento',
+    body: 'Trabajamos contigo desde el diagnóstico inicial hasta el detalle final.',
   },
 };
 
 export const howItWorks = {
-  title: 'Up and running in an afternoon.',
-  watchHint: 'Drag the line',
+  title: 'Del terreno a la realización.',
+  watchHint: 'Explora el proceso',
 };
 
 export const storiesSection = {
-  title: 'Teams that saw it coming.',
-  body: `Freight networks, labs and payment companies use ${site.name} to hear about problems while they are still small.`,
-  cta: { label: 'All customer stories', href: '/customers' },
+  title: 'Espacios con identidad.',
+  body: `Cada proyecto nace de escuchar el lugar, entender sus usos y encontrar el equilibrio entre técnica y sensibilidad.`,
+  cta: { label: 'Ver proyectos', href: '/customers' },
 };
 
 export const proofSection = {
-  title: 'In their own words.',
+  title: 'Lo que construimos juntos.',
 };
 
 export const closingCta = {
-  title: 'Catch the next one before it lands.',
-  body: 'Connect your first source in twenty minutes. Free for small teams, no card needed.',
+  title: 'Tu próximo espacio empieza aquí.',
+  body: 'Cuéntanos tu idea y definamos juntos el camino para hacerla realidad.',
 };
